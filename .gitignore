@@ -1,0 +1,20 @@
+# Visual Studio cache
+.vs/
+
+# User-specific settings
+*.user
+*.suo
+
+# Build directories
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+Restaura.4d4b1202/
+
+# Compiled files
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.tlog
