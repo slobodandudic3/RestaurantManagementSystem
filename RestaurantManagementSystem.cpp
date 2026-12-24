@@ -8,19 +8,52 @@ int main()
     int choice = 0;
 
     Table table1;
-    table1.number = 1;
-    table1.capacity = 4;
-    table1.occupied = false;
+    table1.setNumber(1);
+    table1.setCapacity(4);
+    table1.setOccupied(false);
 
     Table table2;
-    table2.number = 2;
-    table2.capacity = 6;
-    table2.occupied = true;
+    table2.setNumber(2);
+    table2.setCapacity(6);
+    table2.setOccupied(true);
 
     Table table3;
-    table3.number = 3;
-    table3.capacity = 2;
-    table3.occupied = false;
+    table3.setNumber(3);
+    table3.setCapacity(2);
+    table3.setOccupied(false);
+       
+    std::cout << "\nENCAPSULATION TEST\n";
+
+    std::cout << std::boolalpha;
+
+    std::cout << "Initial capacity: "
+        << table1.getCapacity() << "\n";
+
+    std::cout << "Set capacity to -5: "
+        << table1.setCapacity(-5) << "\n";
+
+    std::cout << "Current capacity: "
+        << table1.getCapacity() << "\n";
+
+    std::cout << "Set capacity to 0: "
+        << table1.setCapacity(0) << "\n";
+
+    std::cout << "Set capacity to 8: "
+        << table1.setCapacity(8) << "\n";
+
+    std::cout << "Final capacity: "
+        << table1.getCapacity() << "\n";
+
+    std::cout << "Set number to -1: "
+        << table1.setNumber(-1) << "\n";
+
+    std::cout << "Current table number: "
+        << table1.getNumber() << "\n";
+
+    std::cout << "Is occupied: "
+        << table1.isOccupied() << "\n";
+
+    std::cout << std::noboolalpha;
 
 
     do
