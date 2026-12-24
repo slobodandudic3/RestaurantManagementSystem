@@ -2,6 +2,7 @@
 #include <limits>
 
 void displayMainMenu();
+bool readMenuChoice(int& choice);
 
 int main()
 {
@@ -11,25 +12,13 @@ int main()
     {
         displayMainMenu();
 
-        std::cin >> choice;
-
-        if (std::cin.fail())
+        if (!readMenuChoice(choice))
         {
             if (std::cin.eof() || std::cin.bad())
             {
                 std::cout << "Input stream closed or unavailable.\n";
                 return 0;
             }
-
-            std::cin.clear();
-
-            std::cin.ignore(
-                std::numeric_limits<std::streamsize>::max(), '\n'
-            );
-
-            std::cout << "Invalid input! Please enter a number.\n";
-
-            choice = -1;
 
             continue;
         }
@@ -85,4 +74,30 @@ void displayMainMenu()
 
     std::cout << "==============================\n";
     std::cout << "Enter your choice: ";
+}
+bool readMenuChoice(int& choice)
+{
+    std::cin >> choice;
+
+    if (std::cin.fail())
+    {
+        if (std::cin.eof() || std::cin.bad())
+        {
+            return false;
+        }
+
+        std::cin.clear();
+
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(), '\n'
+        );
+
+        std::cout << "Invalid input! Please enter a number.\n";
+
+        choice = -1;
+
+        return false;
+    }
+
+    return true;
 }
