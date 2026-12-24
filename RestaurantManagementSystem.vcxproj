@@ -142,10 +142,12 @@
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="RestaurantManagementSystem.cpp" />
+    <ClCompile Include="Table.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Input.h" />
     <ClInclude Include="Menu.h" />
+    <ClInclude Include="Table.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,10 +1,27 @@
 #include <iostream>
 #include "Menu.h"
 #include "Input.h"
+#include "Table.h"
 
 int main()
 {
     int choice = 0;
+
+    Table table1;
+    table1.number = 1;
+    table1.capacity = 4;
+    table1.occupied = false;
+
+    Table table2;
+    table2.number = 2;
+    table2.capacity = 6;
+    table2.occupied = true;
+
+    Table table3;
+    table3.number = 3;
+    table3.capacity = 2;
+    table3.occupied = false;
+
 
     do
     {
@@ -24,8 +41,11 @@ int main()
         switch (choice)
         {
         case 1:
-            std::cout << "Table management\n";
-            break;
+            std::cout << "\nTABLE MANAGEMENT\n";
+
+            table1.displayInfo();
+            table2.displayInfo();
+            table3.displayInfo();
 
         case 2:
             std::cout << "Reservations\n";
