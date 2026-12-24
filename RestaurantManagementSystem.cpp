@@ -1,8 +1,6 @@
 #include <iostream>
-#include <limits>
-
-void displayMainMenu();
-bool readMenuChoice(int& choice);
+#include "Menu.h"
+#include "Input.h"
 
 int main()
 {
@@ -57,47 +55,4 @@ int main()
     } while (choice != 0);
 
     return 0;
-}
-
-void displayMainMenu()
-{
-    std::cout << "\n==============================\n";
-    std::cout << " RESTAURANT MANAGEMENT SYSTEM\n";
-    std::cout << "==============================\n";
-
-    std::cout << "1. Table management\n";
-    std::cout << "2. Reservations\n";
-    std::cout << "3. Menu management\n";
-    std::cout << "4. Orders\n";
-    std::cout << "5. Billing\n";
-    std::cout << "0. Exit\n";
-
-    std::cout << "==============================\n";
-    std::cout << "Enter your choice: ";
-}
-bool readMenuChoice(int& choice)
-{
-    std::cin >> choice;
-
-    if (std::cin.fail())
-    {
-        if (std::cin.eof() || std::cin.bad())
-        {
-            return false;
-        }
-
-        std::cin.clear();
-
-        std::cin.ignore(
-            std::numeric_limits<std::streamsize>::max(), '\n'
-        );
-
-        std::cout << "Invalid input! Please enter a number.\n";
-
-        choice = -1;
-
-        return false;
-    }
-
-    return true;
 }
