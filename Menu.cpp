@@ -37,3 +37,20 @@ void displayTableMenu()
     std::cout << "==============================\n";
     std::cout << "Enter your choice: ";
 }
+
+void displayReservationMenu()
+{
+    std::cout << "\n==============================\n";
+    std::cout << "    RESERVATION MANAGEMENT\n";
+    std::cout << "==============================\n";
+    std::cout << "1. Display all reservations\n";
+    std::cout << "2. Add new reservation\n";
+    std::cout << "3. Find reservation\n";
+    std::cout << "4. Confirm reservation\n";
+    std::cout << "5. Cancel reservation\n";
+    std::cout << "6. Complete reservation\n";
+    std::cout << "7. Display active reservations\n";
+    std::cout << "0. Back to main menu\n";
+    std::cout << "==============================\n";
+    std::cout << "Enter your choice: ";
+}

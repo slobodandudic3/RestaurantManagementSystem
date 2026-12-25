@@ -4,6 +4,7 @@
 #include "TableManager.h"
 #include "TableMenu.h"
 #include "ReservationManager.h"
+#include "ReservationMenu.h"
 
 
 int main()
@@ -17,6 +18,7 @@ int main()
     tableManager.addTable(Table(3, 2));
 
     ReservationManager reservationManager;
+
 
     do
     {
@@ -40,7 +42,7 @@ int main()
             break;
 
         case 2:
-            std::cout << "Reservations\n";
+            handleReservationMenu(reservationManager, tableManager);
             break;
 
         case 3:

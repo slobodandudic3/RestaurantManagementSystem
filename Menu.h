@@ -2,3 +2,4 @@
 
 void displayMainMenu();
 void displayTableMenu();
+void displayReservationMenu();
