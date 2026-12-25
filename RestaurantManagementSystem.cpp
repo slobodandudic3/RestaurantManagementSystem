@@ -3,6 +3,8 @@
 #include "Input.h"
 #include "TableManager.h"
 #include "TableMenu.h"
+#include "ReservationManager.h"
+
 
 int main()
 {
@@ -14,6 +16,7 @@ int main()
     tableManager.addTable(Table(2, 6, true));
     tableManager.addTable(Table(3, 2));
 
+    ReservationManager reservationManager;
 
     do
     {
