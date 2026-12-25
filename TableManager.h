@@ -10,6 +10,7 @@ private:
 
 public:
 	bool addTable(const Table& table);
+	bool removeTable(int number);
 	bool tableExists(int number) const;
 	void displayAllTables() const;
 };

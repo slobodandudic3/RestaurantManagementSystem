@@ -13,6 +13,26 @@ bool TableManager::addTable(const Table& table)
 	return true;
 }
 
+bool TableManager::removeTable(int number)
+{
+	for (auto it = tables.begin(); it != tables.end(); ++it)
+	{
+		if (it->getNumber() == number)
+		{
+			if (it->isOccupied())
+			{
+				return false;
+			}
+
+			tables.erase(it);
+
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void TableManager::displayAllTables() const
 {
 	if (tables.empty())

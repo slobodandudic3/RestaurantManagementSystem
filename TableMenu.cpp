@@ -54,6 +54,40 @@ static void handleAddTable(TableManager& tableManager)
     }
 }
 
+static void handleRemoveTable(TableManager& tableManager)
+{
+    int number = 0;
+
+    std::cout << "\nREMOVE TABLE\n";
+    std::cout << "Enter table number: ";
+
+    if (!readMenuChoice(number))
+    {
+        return;
+    }
+
+    if (number <= 0)
+    {
+        std::cout << "Table number must be greater than zero.\n";
+        return;
+    }
+
+    if (!tableManager.tableExists(number))
+    {
+        std::cout << "Table not found.\n";
+        return;
+    }
+
+    if (tableManager.removeTable(number))
+    {
+        std::cout << "Table removed successfully.\n";
+    }
+    else
+    {
+        std::cout << "Cannot remove an occupied table.\n";
+    }
+}
+
 void handleTableMenu(TableManager& tableManager)
 {
     int choice = 0;
@@ -83,7 +117,7 @@ void handleTableMenu(TableManager& tableManager)
             break;
 
         case 3:
-            std::cout << "Remove table\n";
+            handleRemoveTable(tableManager);
             break;
 
         case 4:
