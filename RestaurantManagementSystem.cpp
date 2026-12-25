@@ -14,6 +14,7 @@ int main()
     tableManager.addTable(Table(2, 6, true));
     tableManager.addTable(Table(3, 2));
 
+
     do
     {
         displayMainMenu();

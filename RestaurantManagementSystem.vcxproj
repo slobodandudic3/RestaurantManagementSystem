@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="Reservation.cpp" />
     <ClCompile Include="RestaurantManagementSystem.cpp" />
     <ClCompile Include="Table.cpp" />
     <ClCompile Include="TableManager.cpp" />
@@ -149,6 +150,7 @@
   <ItemGroup>
     <ClInclude Include="Input.h" />
     <ClInclude Include="Menu.h" />
+    <ClInclude Include="Reservation.h" />
     <ClInclude Include="Table.h" />
     <ClInclude Include="TableManager.h" />
     <ClInclude Include="TableMenu.h" />
