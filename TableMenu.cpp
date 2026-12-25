@@ -185,6 +185,65 @@ static void handleReleaseTable(TableManager& tableManager)
     }
 }
 
+static void handleUpdateTableCapacity(TableManager& tableManager)
+{
+    int number = 0;
+    int capacity = 0;
+
+    std::cout << "\nUPDATE TABLE CAPACITY\n";
+    std::cout << "Enter table number: ";
+
+    if (!readMenuChoice(number))
+    {
+        return;
+    }
+
+    if (number <= 0)
+    {
+        std::cout << "Table number must be greater than zero.\n";
+        return;
+    }
+
+    Table* table = tableManager.findTable(number);
+
+    if (table == nullptr)
+    {
+        std::cout << "Table not found.\n";
+        return;
+    }
+
+    if (table->isOccupied())
+    {
+        std::cout << "Cannot update capacity of an occupied table.\n";
+        return;
+    }
+
+    std::cout << "Current capacity: "
+        << table->getCapacity() << "\n";
+
+    std::cout << "Enter new capacity: ";
+
+    if (!readMenuChoice(capacity))
+    {
+        return;
+    }
+
+    if (capacity <= 0)
+    {
+        std::cout << "Table capacity must be greater than zero.\n";
+        return;
+    }
+
+    if (tableManager.updateTableCapacity(number, capacity))
+    {
+        std::cout << "Table capacity updated successfully.\n";
+    }
+    else
+    {
+        std::cout << "Failed to update table capacity.\n";
+    }
+}
+
 
 void handleTableMenu(TableManager& tableManager)
 {
@@ -231,11 +290,12 @@ void handleTableMenu(TableManager& tableManager)
             break;
 
         case 7:
-            std::cout << "Update table capacity\n";
+            handleUpdateTableCapacity(tableManager);
             break;
 
         case 8:
-            std::cout << "Display available tables\n";
+            std::cout << "\nAVAILABLE TABLES\n";
+            tableManager.displayAvailableTables();
             break;
 
         case 0:

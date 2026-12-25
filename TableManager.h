@@ -6,17 +6,20 @@
 class TableManager
 {
 private:
-	std::vector<Table> tables;
+    std::vector<Table> tables;
 
 public:
-	bool addTable(const Table& table);
-	bool removeTable(int number);
-	bool tableExists(int number) const;
+    bool addTable(const Table& table);
+    bool removeTable(int number);
+    bool tableExists(int number) const;
 
-	Table* findTable(int number);
+    Table* findTable(int number);
 
-	bool occupyTable(int number);
-	bool releaseTable(int number);
+    bool occupyTable(int number);
+    bool releaseTable(int number);
 
-	void displayAllTables() const;
+    bool updateTableCapacity(int number, int capacity);
+
+    void displayAllTables() const;
+    void displayAvailableTables() const;
 };

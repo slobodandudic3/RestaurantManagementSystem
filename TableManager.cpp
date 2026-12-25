@@ -110,3 +110,40 @@ bool TableManager::tableExists(int number) const
 
 	return false;
 }
+
+bool TableManager::updateTableCapacity(int number, int capacity)
+{
+	Table* table = findTable(number);
+
+	if (table == nullptr)
+	{
+		return false;
+	}
+
+	if (table->isOccupied())
+	{
+		return false;
+	}
+
+	return table->setCapacity(capacity);
+}
+
+void TableManager::displayAvailableTables() const
+{
+	bool found = false;
+
+	for (const Table& table : tables)
+	{
+		if (!table.isOccupied())
+		{
+			table.displayInfo();
+
+			found = true;
+		}
+	}
+
+	if (!found)
+	{
+		std::cout << "No available tables.\n";
+	}
+}
