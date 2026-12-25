@@ -2,6 +2,7 @@
 #include "Menu.h"
 #include "Input.h"
 #include "TableManager.h"
+#include "TableMenu.h"
 
 int main()
 {
@@ -31,7 +32,7 @@ int main()
         switch (choice)
         {
         case 1:
-            tableManager.displayAllTables();
+            handleTableMenu(tableManager);
             break;
 
         case 2:

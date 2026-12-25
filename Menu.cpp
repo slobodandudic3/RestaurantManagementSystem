@@ -17,3 +17,23 @@ void displayMainMenu()
     std::cout << "==============================\n";
     std::cout << "Enter your choice: ";
 }
+
+void displayTableMenu()
+{
+    std::cout << "\n==============================\n";
+    std::cout << "       TABLE MANAGEMENT\n";
+    std::cout << "==============================\n";
+
+    std::cout << "1. Display all tables\n";
+    std::cout << "2. Add new table\n";
+    std::cout << "3. Remove table\n";
+    std::cout << "4. Find table\n";
+    std::cout << "5. Occupy table\n";
+    std::cout << "6. Release table\n";
+    std::cout << "7. Update table capacity\n";
+    std::cout << "8. Display available tables\n";
+    std::cout << "0. Back to main menu\n";
+
+    std::cout << "==============================\n";
+    std::cout << "Enter your choice: ";
+}
