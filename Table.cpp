@@ -1,5 +1,29 @@
 #include "Table.h"
 #include <iostream>
+#include <stdexcept>
+
+Table::Table(int tableNumber,
+    int tableCapacity,
+    bool tableOccupied)
+    : number(tableNumber),
+    capacity(tableCapacity),
+    occupied(tableOccupied)
+{
+    if (tableNumber <= 0)
+    {
+        throw std::invalid_argument(
+            "Table number must be greater than zero."
+        );
+    }
+
+    if (tableCapacity <= 0)
+    {
+        throw std::invalid_argument(
+            "Table capacity must be greater than zero."
+        );
+    }
+}
+
 
 int Table::getNumber() const
 {

@@ -3,11 +3,17 @@
 class Table
 {
 private:
-    int number = 0;
-    int capacity = 0;
-    bool occupied = false;
+    int number;
+    int capacity;
+    bool occupied;
 
 public:
+
+    //Constructor
+    Table(int tableNumber,
+        int tableCapacity,
+        bool tableOccupied = false);
+
     // Getters
     int getNumber() const;
     int getCapacity() const;
