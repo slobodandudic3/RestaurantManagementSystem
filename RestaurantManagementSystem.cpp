@@ -1,15 +1,17 @@
 #include <iostream>
 #include "Menu.h"
 #include "Input.h"
-#include "Table.h"
+#include "TableManager.h"
 
 int main()
 {
     int choice = 0;
 
-    Table table1(1, 4);
-    Table table2(2, 6, true);
-    Table table3(3, 2);
+    TableManager tableManager;
+
+    tableManager.addTable(Table(1, 4));
+    tableManager.addTable(Table(2, 6, true));
+    tableManager.addTable(Table(3, 2));
 
     do
     {
@@ -29,11 +31,8 @@ int main()
         switch (choice)
         {
         case 1:
-            std::cout << "\nTABLE MANAGEMENT\n";
-
-            table1.displayInfo();
-            table2.displayInfo();
-            table3.displayInfo();
+            tableManager.displayAllTables();
+            break;
 
         case 2:
             std::cout << "Reservations\n";

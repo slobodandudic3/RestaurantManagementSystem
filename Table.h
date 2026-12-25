@@ -14,6 +14,7 @@ public:
         int capacity,
         bool occupied = false);
 
+
     // Getters
     int getNumber() const;
     int getCapacity() const;
