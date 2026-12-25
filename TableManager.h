@@ -15,5 +15,8 @@ public:
 
 	Table* findTable(int number);
 
+	bool occupyTable(int number);
+	bool releaseTable(int number);
+
 	void displayAllTables() const;
 };

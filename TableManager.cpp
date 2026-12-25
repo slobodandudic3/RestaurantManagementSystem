@@ -46,6 +46,44 @@ Table* TableManager::findTable(int number)
 	return nullptr;
 }
 
+bool TableManager::occupyTable(int number)
+{
+	Table* table = findTable(number);
+
+	if (table == nullptr)
+	{
+		return false;
+	}
+
+	if (table->isOccupied())
+	{
+		return false;
+	}
+
+	table->setOccupied(true);
+
+	return true;
+}
+
+bool TableManager::releaseTable(int number)
+{
+	Table* table = findTable(number);
+
+	if (table == nullptr)
+	{
+		return false;
+	}
+
+	if (!table->isOccupied())
+	{
+		return false;
+	}
+
+	table->setOccupied(false);
+
+	return true;
+}
+
 void TableManager::displayAllTables() const
 {
 	if (tables.empty())

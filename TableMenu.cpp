@@ -117,6 +117,74 @@ static void handleFindTable(TableManager& tableManager)
     table->displayInfo();
 }
 
+static void handleOccupyTable(TableManager& tableManager)
+{
+    int number = 0;
+
+    std::cout << "\nOCCUPY TABLE\n";
+    std::cout << "Enter table number: ";
+
+    if (!readMenuChoice(number))
+    {
+        return;
+    }
+
+    if (number <= 0)
+    {
+        std::cout << "Table number must be greater than zero.\n";
+        return;
+    }
+
+    if (!tableManager.tableExists(number))
+    {
+        std::cout << "Table not found.\n";
+        return;
+    }
+
+    if (tableManager.occupyTable(number))
+    {
+        std::cout << "Table occupied successfully.\n";
+    }
+    else
+    {
+        std::cout << "Table is already occupied.\n";
+    }
+}
+
+static void handleReleaseTable(TableManager& tableManager)
+{
+    int number = 0;
+
+    std::cout << "\nRELEASE TABLE\n";
+    std::cout << "Enter table number: ";
+
+    if (!readMenuChoice(number))
+    {
+        return;
+    }
+
+    if (number <= 0)
+    {
+        std::cout << "Table number must be greater than zero.\n";
+        return;
+    }
+
+    if (!tableManager.tableExists(number))
+    {
+        std::cout << "Table not found.\n";
+        return;
+    }
+
+    if (tableManager.releaseTable(number))
+    {
+        std::cout << "Table released successfully.\n";
+    }
+    else
+    {
+        std::cout << "Table is already available.\n";
+    }
+}
+
 
 void handleTableMenu(TableManager& tableManager)
 {
@@ -155,11 +223,11 @@ void handleTableMenu(TableManager& tableManager)
             break;
 
         case 5:
-            std::cout << "Occupy table\n";
+            handleOccupyTable(tableManager);
             break;
 
         case 6:
-            std::cout << "Release table\n";
+            handleReleaseTable(tableManager);
             break;
 
         case 7:
