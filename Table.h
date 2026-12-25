@@ -10,9 +10,9 @@ private:
 public:
 
     //Constructor
-    Table(int tableNumber,
-        int tableCapacity,
-        bool tableOccupied = false);
+    Table(int number,
+        int capacity,
+        bool occupied = false);
 
     // Getters
     int getNumber() const;
@@ -20,9 +20,9 @@ public:
     bool isOccupied() const;
 
     // Setters
-    bool setNumber(int newNumber);
-    bool setCapacity(int newCapacity);
-    void setOccupied(bool newOccupied);
+    bool setNumber(int number);
+    bool setCapacity(int capacity);
+    void setOccupied(bool occupied);
 
     // Other methods
     void displayInfo() const;

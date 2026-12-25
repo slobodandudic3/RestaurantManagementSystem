@@ -2,28 +2,27 @@
 #include <iostream>
 #include <stdexcept>
 
-Table::Table(int tableNumber,
-    int tableCapacity,
-    bool tableOccupied)
-    : number(tableNumber),
-    capacity(tableCapacity),
-    occupied(tableOccupied)
+Table::Table(int number,
+    int capacity,
+    bool occupied)
+    : number(number),
+    capacity(capacity),
+    occupied(occupied)
 {
-    if (tableNumber <= 0)
+    if (number <= 0)
     {
         throw std::invalid_argument(
             "Table number must be greater than zero."
         );
     }
 
-    if (tableCapacity <= 0)
+    if (capacity <= 0)
     {
         throw std::invalid_argument(
             "Table capacity must be greater than zero."
         );
     }
 }
-
 
 int Table::getNumber() const
 {
@@ -40,33 +39,33 @@ bool Table::isOccupied() const
     return occupied;
 }
 
-bool Table::setNumber(int newNumber)
+bool Table::setNumber(int number)
 {
-    if (newNumber <= 0)
+    if (number <= 0)
     {
         return false;
     }
 
-    number = newNumber;
+    this->number = number;
 
     return true;
 }
 
-bool Table::setCapacity(int newCapacity)
+bool Table::setCapacity(int capacity)
 {
-    if (newCapacity <= 0)
+    if (capacity <= 0)
     {
         return false;
     }
 
-    capacity = newCapacity;
+    this->capacity = capacity;
 
     return true;
 }
 
-void Table::setOccupied(bool newOccupied)
+void Table::setOccupied(bool occupied)
 {
-    occupied = newOccupied;
+    this->occupied = occupied;
 }
 
 void Table::displayInfo() const
