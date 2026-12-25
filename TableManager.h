@@ -9,6 +9,7 @@ private:
 	std::vector<Table> tables;
 
 public:
-	void addTable(const Table& table);
+	bool addTable(const Table& table);
+	bool tableExists(int number) const;
 	void displayAllTables() const;
 };

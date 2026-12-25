@@ -1,30 +1,33 @@
 #include "Input.h"
 #include <iostream>
-#include <limits>
+#include <string>
+#include <sstream>
 
 bool readMenuChoice(int& choice)
 {
-    std::cin >> choice;
+    std::string line;
 
-    if (std::cin.fail())
+    if (!std::getline(std::cin, line))
     {
-        if (std::cin.eof() || std::cin.bad())
-        {
-            return false;
-        }
+        choice = -1;
+        return false;
+    }
 
-        std::cin.clear();
+    std::istringstream stream(line);
 
-        std::cin.ignore(
-            std::numeric_limits<std::streamsize>::max(), '\n'
-        );
+    int value;
+    char extra;
 
+    if (!(stream >> value) || (stream >> extra))
+    {
         std::cout << "Invalid input! Please enter a number.\n";
 
         choice = -1;
 
         return false;
     }
+
+    choice = value;
 
     return true;
 }

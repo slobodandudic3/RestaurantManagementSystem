@@ -3,6 +3,57 @@
 #include "Input.h"
 #include <iostream>
 
+static void handleAddTable(TableManager& tableManager)
+{
+    int number = 0;
+    int capacity = 0;
+
+    std::cout << "\nADD NEW TABLE\n";
+
+    std::cout << "Enter table number: ";
+
+    if (!readMenuChoice(number))
+    {
+        return;
+    }
+
+    if (number <= 0)
+    {
+        std::cout << "Table number must be greater than zero.\n";
+        return;
+    }
+
+    if (tableManager.tableExists(number))
+    {
+        std::cout << "Table with this number already exists.\n";
+        return;
+    }
+
+    std::cout << "Enter table capacity: ";
+
+    if (!readMenuChoice(capacity))
+    {
+        return;
+    }
+
+    if (capacity <= 0)
+    {
+        std::cout << "Table capacity must be greater than zero.\n";
+        return;
+    }
+
+    Table newTable(number, capacity);
+
+    if (tableManager.addTable(newTable))
+    {
+        std::cout << "Table added successfully.\n";
+    }
+    else
+    {
+        std::cout << "Failed to add table.\n";
+    }
+}
+
 void handleTableMenu(TableManager& tableManager)
 {
     int choice = 0;
@@ -28,7 +79,7 @@ void handleTableMenu(TableManager& tableManager)
             break;
 
         case 2:
-            std::cout << "Add new table\n";
+            handleAddTable(tableManager);
             break;
 
         case 3:
@@ -62,6 +113,11 @@ void handleTableMenu(TableManager& tableManager)
         default:
             std::cout << "Invalid option!\n";
             break;
+        }
+
+        if (std::cin.eof() || std::cin.bad())
+        {
+            return;
         }
 
     } while (choice != 0);
