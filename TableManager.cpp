@@ -33,6 +33,19 @@ bool TableManager::removeTable(int number)
 	return false;
 }
 
+Table* TableManager::findTable(int number)
+{
+	for (Table& table : tables)
+	{
+		if (table.getNumber() == number)
+		{
+			return &table;
+		}
+	}
+
+	return nullptr;
+}
+
 void TableManager::displayAllTables() const
 {
 	if (tables.empty())

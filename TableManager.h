@@ -12,5 +12,8 @@ public:
 	bool addTable(const Table& table);
 	bool removeTable(int number);
 	bool tableExists(int number) const;
+
+	Table* findTable(int number);
+
 	void displayAllTables() const;
 };

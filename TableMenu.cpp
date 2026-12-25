@@ -88,6 +88,36 @@ static void handleRemoveTable(TableManager& tableManager)
     }
 }
 
+static void handleFindTable(TableManager& tableManager)
+{
+    int number = 0;
+
+    std::cout << "\nFIND TABLE\n";
+    std::cout << "Enter table number: ";
+
+    if (!readMenuChoice(number))
+    {
+        return;
+    }
+
+    if (number <= 0)
+    {
+        std::cout << "Table number must be greater than zero.\n";
+        return;
+    }
+
+    Table* table = tableManager.findTable(number);
+
+    if (table == nullptr)
+    {
+        std::cout << "Table not found.\n";
+        return;
+    }
+
+    table->displayInfo();
+}
+
+
 void handleTableMenu(TableManager& tableManager)
 {
     int choice = 0;
@@ -121,7 +151,7 @@ void handleTableMenu(TableManager& tableManager)
             break;
 
         case 4:
-            std::cout << "Find table\n";
+            handleFindTable(tableManager);
             break;
 
         case 5:
